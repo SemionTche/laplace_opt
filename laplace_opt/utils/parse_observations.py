@@ -32,7 +32,7 @@ def parse_results(results: list,
             info = inputs[name]
             addr = info["address"]
             pos = info["position_index"]
-            x_vals.append(r["inputs"][addr][pos])
+            x_vals.append(r["inputs"][addr][str(pos)])
 
         x = torch.tensor(x_vals, dtype=torch.double)
 

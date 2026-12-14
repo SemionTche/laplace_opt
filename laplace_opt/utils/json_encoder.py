@@ -74,7 +74,7 @@ def print_evaluations(data: list[dict], inputs: dict,) -> str:
 
     # Sort for deterministic output
     data = sorted(data, key=lambda d: (d["batch"], d["candidate"], d["shot_number_from_master"]))
-
+    print(f"hello, data = {data}")
     current_batch = None
 
     for item in data:                                           # for element in the data
@@ -90,12 +90,12 @@ def print_evaluations(data: list[dict], inputs: dict,) -> str:
 
         # Inputs
         lines.append("    Inputs:")
-        for addr, values in item["inputs"].items():             # for each input
-            for i, value in enumerate(values):                  # for each value
-                if value is None:                               # if the value is None
-                    continue                                    # ignore it
-                name = index_to_name.get(i, f"input_{i}")       # get the input name
-                lines.append(f"      {name} = {value:.6g}")     # print name = value
+        for addr, values in item["inputs"].items():                    # for each input
+            for i, value in values.items():                            # for each value
+                if value is None:                                      # if the value is None
+                    continue                                           # ignore it
+                name = index_to_name.get(int(i), f"input_{i}")         # get the input name
+                lines.append(f"      {name} = {float(value):.6g}")     # print name = value
 
         # Outputs
         lines.append("    Objectives:")
