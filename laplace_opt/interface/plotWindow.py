@@ -221,10 +221,14 @@ class PlotWindow(QWidget):
                 position = meta["position"]     # get the position index
 
                 if address in inputs:         # if the address is in the inputs
-                    values = inputs[address]  # get the values 
+                    values = inputs[address]  # get the values
+                    position_key = str(position)
 
-                    if position < len(values):
-                        self.data[display_name].append(values[position])    # add the position index in the corresponding list
+                    if position_key in values:          # add the position index in the corresponding dict
+                        value = values[position_key]
+                    
+                        if value is not None:
+                            self.data[display_name].append(float(value))
 
             # Objectives
             outputs = result.get("outputs", {})
