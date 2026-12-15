@@ -96,23 +96,21 @@ def build_data_payload(X: torch.Tensor,
         address_sizes = compute_address_sizes(inputs)
 
         # ensure CPU tensor for serialization
-        X = X.cpu()
+        X = X.detach().cpu()
 
         samples = []
 
         for i in range(X.shape[0]):        # for each batch
             for j in range(X.shape[1]):    # for each candidate
 
-                inp = {
-                    addr: [None] * size
-                    for addr, size in address_sizes.items()
-                }                # NEW dict per sample
+                inp = {}
 
-                for k, (name, info) in enumerate(inputs.items()):
+                for k,  (name, info) in enumerate(inputs.items()):
                     addr = info["address"]
-                    pos = info["position_index"]
+                    pos = int(info["position_index"])
 
-                    inp[addr][pos] = X[i, j, k].item()
+                    inp.setdefault(addr, {})
+                    inp[addr][pos] = float(X[i, j, k].item())
 
                 # add the sample to the list
                 samples.append({

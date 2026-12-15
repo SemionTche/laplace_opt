@@ -28,9 +28,9 @@ class ElectronEnergyMean(ObjectiveStructure):
 
         ip_tmp = get_local_ip()
         ip = ip_tmp if ip_tmp else "0.0.0.0"
-        port = "5556"
+        port = "5557"
 
-        output_key = "electron_energy_mean"
+        output_key = "ElectronEnergyMean"
 
         ObjectiveStructure.__init__(
             self, 
