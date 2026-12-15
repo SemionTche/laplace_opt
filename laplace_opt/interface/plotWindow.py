@@ -78,7 +78,7 @@ class PlotWindow(QWidget):
         sample = get_from_config(
             module="plot",
             item="model_sample",
-            default_value=1000,
+            default_value=100,
             type=int
         )
         sample_label = QLabel("Model samples")
